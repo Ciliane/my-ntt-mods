@@ -1,4 +1,5 @@
 #define init
+  global.version = "1.1.0";
   global.options = null;
   if (fork()) {
     options_load();
@@ -16,6 +17,7 @@
   chat_comp_add("ftloop", "<loop> sets the end loop, where FT will be disabled");
   chat_comp_add("fttipfont", "<font> sets the font to use for FT's tips");
   chat_comp_add("ftcompat", "toggle improved mods compatibility");
+  chat_comp_add("ftversion", "print fasttransitions version");
 
   global.generating = false;
   global.compat_buffer = 0;
@@ -58,7 +60,12 @@
   if (_cmd == "ftcompat") {
     OPT.compat = (!OPT.compat);
     trace(`Compatibility mode ${OPT.compat ? "enabled" : "disabled"}.`);
+    options_save();
+    return true;
+  }
 
+  if (_cmd == "ftversion") {
+    trace(`fasttransitions version is ${global.version}`);
     return true;
   }
 
@@ -266,13 +273,13 @@
     global.options = json_decode(string_load(OPT_FILE));
     // New option, compatibility with old settings files
     if ("compat" not in global.options) {
-      global.options.compat = false;
+      global.options.compat = true;
     }
   } else {
     global.options = {
       end_loop: -1,
       tip_font: -1,
-      compat: false,
+      compat: true,
     };
     options_save();
   }
